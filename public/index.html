@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f8f6ef" />
+    <title>Fine Print — Offer inspection desk</title>
+    <meta
+      name="description"
+      content="The headline promises. The footnote decides. A source-backed personal agent for inspecting offers, one official clause at a time."
+    />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/assets/fonts/serif.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/serif-italic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" type="module"></script>
+  </head>
+  <body>
+    <a class="skip" href="#workspace">Skip to inspection desk</a>
+    <header class="mast">
+      <div class="wrap mast-inner">
+        <a href="#desk" class="brand" aria-label="Fine Print inspection desk"
+          ><svg aria-hidden="true" viewBox="0 0 36 38"><use href="/assets/icons.svg#mark" /></svg
+          ><span>FINE PRINT<span class="brand-stop">.</span></span></a
+        >
+        <nav aria-label="Main navigation">
+          <a href="#desk" data-nav="desk" aria-current="page">Inspection desk</a
+          ><a href="#cases" data-nav="cases">Case files</a><a href="#guide" data-nav="guide">Field guide</a>
+        </nav>
+        <div class="status"><i class="status-dot"></i><span id="room-status">Demo room</span></div>
+      </div>
+    </header>
+    <main class="wrap" id="main">
+      <section id="view-desk" class="view" aria-label="Inspection desk">
+        <div class="hero">
+          <div class="hero-type">
+            <p class="eyebrow hero-kicker"><span class="red-rule"></span> Independent offer inspector</p>
+            <h1>The headline promises.<br /><em>The footnote decides.</em></h1>
+            <p class="hero-deck">
+              A personal agent that checks hackathons, jobs, grants, and giveaways against the official rules.
+              Two quotes. One evidence-backed verdict.
+            </p>
+          </div>
+          <figure
+            class="plate"
+            aria-label="The resident inspector: a raccoon in a knitted sweater examining an offer"
+          >
+            <div class="plate-art">
+              <i class="reg top-left"></i><i class="reg top-right"></i><i class="reg bottom-left"></i
+              ><i class="reg bottom-right"></i
+              ><img
+                src="/assets/inspector.webp"
+                alt="Ink illustration of a raccoon in a rust-colored fair-isle sweater holding a magnifying glass and a receipt"
+                width="900"
+                height="600"
+                fetchpriority="high"
+              />
+            </div>
+            <figcaption><span>FIG. 01</span> THE RESIDENT INSPECTOR</figcaption>
+          </figure>
+        </div>
+        <div class="workspace" id="workspace" tabindex="-1">
+          <section class="intake paper">
+            <div class="panel-heading">
+              <div class="panel-title">
+                <svg class="ic accent" aria-hidden="true"><use href="/assets/icons.svg#scan" /></svg>
+                <h2>Inspect an offer</h2>
+              </div>
+              <span class="micro muted">FORM / 01</span>
+            </div>
+            <form id="offer-form" novalidate>
+              <div class="mode-switch" role="group" aria-label="Evidence input">
+                <button class="mode active" type="button" data-mode="url" aria-pressed="true">
+                  <svg class="ic"><use href="/assets/icons.svg#link" /></svg>Offer link</button
+                ><button class="mode" type="button" data-mode="paste" aria-pressed="false">
+                  <svg class="ic"><use href="/assets/icons.svg#file" /></svg>Paste text
+                </button>
+              </div>
+              <div id="url-group">
+                <label for="offer-url">Official offer URL</label>
+                <div class="entry-row">
+                  <input
+                    id="offer-url"
+                    name="url"
+                    type="url"
+                    inputmode="url"
+                    placeholder="https://organizer.com/offer"
+                    maxlength="1800"
+                    autocomplete="off"
+                    spellcheck="false"
+                    aria-describedby="input-help"
+                  /><button class="btn primary" type="submit">
+                    Inspect offer <svg class="ic"><use href="/assets/icons.svg#arrow" /></svg>
+                  </button>
+                </div>
+              </div>
+              <div id="paste-group" hidden>
+                <label for="offer-text">Headline and rules</label
+                ><textarea
+                  id="offer-text"
+                  name="text"
+                  rows="4"
+                  maxlength="20000"
+                  placeholder="Paste the advertised claim on the first line.&#10;Paste the terms below it."
+                  aria-describedby="input-help"
+                ></textarea
+                ><button class="btn primary paste-go" type="submit">
+                  Inspect text <svg class="ic"><use href="/assets/icons.svg#arrow" /></svg>
+                </button>
+              </div>
+              <p class="form-hint" id="input-help">
+                <svg class="ic"><use href="/assets/icons.svg#lock" /></svg
+                ><span>Read-only inspection. No login required.</span>
+              </p>
+              <p class="form-error" id="form-error" role="alert" hidden></p>
+            </form>
+          </section>
+          <aside class="judge">
+            <div class="judge-top">
+              <span class="micro"><i class="tiny-diamond"></i> Preset case file</span
+              ><span class="judge-num">Nº 001</span>
+            </div>
+            <h2>Judges, start here.</h2>
+            <p>Is a $5,000 hackathon award really cash? Follow the claim to the clause that decides it.</p>
+            <button type="button" class="btn demo-go" data-run="sponsor-award">
+              Run demo case <svg class="ic"><use href="/assets/icons.svg#arrow" /></svg></button
+            ><span class="judge-foot micro">NO KEYS NEEDED</span>
+          </aside>
+        </div>
+        <div id="progress" class="progress" role="status" aria-live="polite" hidden></div>
+        <section id="proof" class="proof" aria-label="Inspection proof card" tabindex="-1" hidden></section>
+        <section class="key-section" aria-labelledby="key-heading">
+          <div class="rule-heading">
+            <span class="micro section-num">REF. 01</span>
+            <h2 id="key-heading">The verdict key</h2>
+            <span class="rule-fill"></span
+            ><a href="#guide" class="text-link"
+              >Field guide <svg class="ic"><use href="/assets/icons.svg#external" /></svg
+            ></a>
+          </div>
+          <div class="key-grid">
+            <a href="#guide/cash" class="key-card cash"
+              ><div class="key-meta">
+                <svg class="ic"><use href="/assets/icons.svg#banknote" /></svg><span>STAMP / 01</span>
+              </div>
+              <h3>REAL CASH</h3>
+              <p>Money, explicitly promised.</p></a
+            >
+            <a href="#guide/credits" class="key-card credits"
+              ><div class="key-meta">
+                <svg class="ic"><use href="/assets/icons.svg#credits" /></svg><span>STAMP / 02</span>
+              </div>
+              <h3>CREDITS</h3>
+              <p>Value to spend, not withdraw.</p></a
+            >
+            <a href="#guide/trap" class="key-card trap"
+              ><div class="key-meta">
+                <svg class="ic"><use href="/assets/icons.svg#flag" /></svg><span>STAMP / 03</span>
+              </div>
+              <h3>TRAP</h3>
+              <p>A required payment to proceed.</p></a
+            >
+            <a href="#guide/unknown" class="key-card unknown"
+              ><div class="key-meta">
+                <svg class="ic"><use href="/assets/icons.svg#unknown" /></svg><span>STAMP / 00</span>
+              </div>
+              <h3>NO VERDICT</h3>
+              <p>Not enough proof to call it.</p></a
+            >
+          </div>
+        </section>
+      </section>
+      <section id="view-cases" class="view alternate" aria-labelledby="case-title" hidden>
+        <p class="eyebrow"><span class="red-rule"></span> The evidence archive</p>
+        <h1 id="case-title">Case <em>files.</em></h1>
+        <p class="section-deck">Open a reference case or revisit a proof card you’ve saved on this device.</p>
+        <div class="filter-row" role="group" aria-label="Filter case files">
+          <button type="button" data-filter="all" aria-pressed="true" class="filter active">All files</button
+          ><button type="button" data-filter="archive" aria-pressed="false" class="filter">Archived</button
+          ><button type="button" data-filter="training" aria-pressed="false" class="filter">Training</button
+          ><button type="button" data-filter="saved" aria-pressed="false" class="filter">Saved by me</button>
+        </div>
+        <div id="case-count" class="micro muted" aria-live="polite"></div>
+        <div id="case-grid" class="case-grid"></div>
+      </section>
+      <section id="view-guide" class="view alternate" aria-labelledby="guide-title" hidden>
+        <p class="eyebrow"><span class="red-rule"></span> Inspector’s handbook</p>
+        <h1 id="guide-title">Field <em>guide.</em></h1>
+        <p class="section-deck">
+          What the stamps mean, how a quote earns one, and when the desk refuses to decide.
+        </p>
+        <div class="guide-layout">
+          <section class="paper guide-block">
+            <p class="micro accent">PROTOCOL / 01</p>
+            <h2>How an inspection works</h2>
+            <ol class="steps">
+              <li>
+                <span>01</span>
+                <div>
+                  <h3>Find the rules.</h3>
+                  <p>
+                    In a live Sprite, Tavily helps locate the organizer’s rules. Only the submitted page and a
+                    same-origin rules link it endorses are read. A search snippet is never proof.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <span>02</span>
+                <div>
+                  <h3>Match the words.</h3>
+                  <p>
+                    The reader selects two passages. Code checks their exact UTF-8 bytes against the captured
+                    sources. The proof card keeps their offsets, timestamps, and full SHA-256 hashes.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <span>03</span>
+                <div>
+                  <h3>Apply the rule.</h3>
+                  <p>
+                    A fixed policy, not a model or the inspector’s persona, stamps the result. Ambiguous
+                    payout terms, conflicting clauses, or a missing match mean no verdict.
+                  </p>
+                </div>
+              </li>
+            </ol>
+          </section>
+          <section class="paper guide-block">
+            <p class="micro accent">REFERENCE / 02</p>
+            <h2>Stamp definitions</h2>
+            <div class="definitions">
+              <details id="def-cash">
+                <summary>
+                  <svg class="ic"><use href="/assets/icons.svg#banknote" /></svg>REAL CASH <span>FP-01</span>
+                </summary>
+                <p>
+                  The clause explicitly describes a cash payout, such as a prize paid in cash or by bank
+                  transfer. A currency symbol by itself is not enough. This is not proof of payment.
+                </p>
+              </details>
+              <details id="def-credits">
+                <summary>
+                  <svg class="ic"><use href="/assets/icons.svg#credits" /></svg>CREDITS <span>FP-02</span>
+                </summary>
+                <p>
+                  The stated benefit is platform, service, or similar spending credits. A dollar-denominated
+                  balance does not establish a cash transfer.
+                </p>
+              </details>
+              <details id="def-trap">
+                <summary>
+                  <svg class="ic"><use href="/assets/icons.svg#flag" /></svg>TRAP <span>FP-03</span>
+                </summary>
+                <p>
+                  The clause explicitly requires a fee or deposit to apply, enter, or claim the benefit. This
+                  names a condition—not dishonesty, illegality, or a scam.
+                </p>
+              </details>
+              <details id="def-unknown">
+                <summary>
+                  <svg class="ic"><use href="/assets/icons.svg#unknown" /></svg>NO VERDICT <span>FP-00</span>
+                </summary>
+                <p>
+                  No pair of verified quotes, no clear rule, conflicting payout types, or pasted text with no
+                  fetched publisher. Unknown does not mean unsafe.
+                </p>
+              </details>
+            </div>
+          </section>
+        </div>
+        <section class="limits" id="limits">
+          <div>
+            <p class="micro accent">DISCLOSURE / 03</p>
+            <h2>Honest limits</h2>
+          </div>
+          <div>
+            <p>
+              Fine Print checks a published clause, not the organizer’s identity, solvency, or intent. It is
+              not legal or financial advice. A hash identifies captured bytes; it is not a signature from the
+              publisher.
+            </p>
+            <p>
+              The reader handles short, public English HTML and plain text. It does not run site scripts, sign
+              in, read PDFs or images, or interpret every exception. A rule on another site, a changed offer,
+              or wording outside the policy can leave a check unresolved.
+            </p>
+            <p>
+              Archived cases are dated replays. Training files are fictional. Paste text is private to this
+              request unless you save it on your device; it cannot establish an official verdict. Live mode
+              sends the public URL to the search connector and, if configured, public passages to a model
+              connector.
+            </p>
+          </div>
+        </section>
+      </section>
+    </main>
+    <footer class="wrap footer">
+      <div>
+        <span class="footer-sign">FP<span>.</span></span
+        ><span class="micro">Independent inspection desk</span>
+      </div>
+      <div>
+        <a href="#guide/limits">Honest limits</a><span aria-hidden="true">/</span
+        ><a href="https://github.com/Arinzaay007/fine-print" target="_blank" rel="noopener noreferrer"
+          >Source code <svg class="ic"><use href="/assets/icons.svg#external" /></svg
+        ></a>
+      </div>
+    </footer>
+    <div class="toast" role="status" id="toast" hidden></div>
+    <noscript
+      ><p class="wrap">
+        Enable JavaScript to run the inspector. You can still read the
+        <a href="/specimens/numhack.md">archived source bytes</a>.
+      </p></noscript
+    >
+  </body>
+</html>
