@@ -128,4 +128,4 @@ For different claim/rules pages, pass the original rules file as a third argumen
 | `server.mjs`, `public/` | HTTP API, inspection desk, proof cards, case shelf, and honest-limits field guide. |
 | `test/`, `scripts/verify-proof.mjs` | Offline regressions and independent receipt verification. |
 
-All application code, interface design, and training cases are original to Fine Print. The resident inspector is an original generated illustration. Self-hosted Newsreader and Public Sans include their font licenses in `public/assets/fonts/`. Only attributed evidence is reproduced from the organizer; no application code or design was copied from Two Truths.
+All application code, interface design, and training cases are original to Fine Print. The resident inspector is an original generated illustration. Self-hosted Newsreader and Public Sans include their font licenses in `public/assets/fonts/`. Only attributed evidence is reproduced from the organizer.
