@@ -1,0 +1,6 @@
+# These are captured bytes; a checkout must not rewrite their newlines.
+data/sources/*.md -text
+data/sources/*.txt -text
+*.webp binary
+*.woff2 binary
+*.png binary
